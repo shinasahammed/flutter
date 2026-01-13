@@ -12,9 +12,19 @@ class _OwnprojectState extends State<Ownproject> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: Icon(Icons.add),
+      floatingActionButton: SizedBox(
+        height: 80,
+        width: 80,
+        child: FloatingActionButton(
+          onPressed: () {},
+
+          backgroundColor: Colors.black,
+
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
+          ),
+          child: Icon(Icons.add, size: 40, color: Colors.white),
+        ),
       ),
       appBar: AppBar(
         backgroundColor: Color(0xff5298e2),
@@ -219,7 +229,7 @@ class _OwnprojectState extends State<Ownproject> {
                 Padding(
                   padding: const EdgeInsets.all(10),
                   child: Container(
-                    height: 700,
+                    height: 675,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(15),
@@ -229,7 +239,6 @@ class _OwnprojectState extends State<Ownproject> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Header row
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -320,133 +329,115 @@ class _OwnprojectState extends State<Ownproject> {
                           ),
                           SizedBox(height: 20),
                           SizedBox(
-                            height: 120,
+                            height: 350,
+                            child: ListView.builder(
+                              itemCount: maincard.length,
+                              itemBuilder: (context, index) {
+                                final card = maincard[index];
 
-                            child: Column(
-                              children: [
-                                Container(
-                                  height: 100,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xffa5c7ee),
-                                    borderRadius: BorderRadius.circular(10),
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 6,
                                   ),
-                                  padding: const EdgeInsets.all(10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 60,
-                                        width: 60,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.circular(
-                                            13,
+                                  child: Container(
+                                    height: 100,
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xffa5c7ee),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    padding: const EdgeInsets.all(10),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              13,
+                                            ),
+                                          ),
+                                          child: const Icon(
+                                            Icons.group,
+                                            color: Color(0xff5397dc),
+                                            size: 45,
                                           ),
                                         ),
-                                        child: Icon(
-                                          Icons.group,
-                                          color: Color(0xff5397dc),
-                                          size: 45,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 25),
 
-                                      SizedBox(
-                                        height: 50,
-                                        width: 100,
-                                        child: ListView.builder(
-                                          physics:
-                                              NeverScrollableScrollPhysics(),
-                                          shrinkWrap: true,
-                                          itemCount: maincard.length,
-                                          itemBuilder: (context, index) {
-                                            final card = maincard[index];
-                                            return Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  card.text,
-                                                  style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 20,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  card.mintext,
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                        ),
-                                      ),
+                                        const SizedBox(width: 20),
 
-                                      SizedBox(width: 10),
-                                      SizedBox(
-                                        width: 120,
-                                        height: 50,
-                                        child: ListView.builder(
-                                          itemCount: maincard.length,
-                                          shrinkWrap: true,
-                                          itemBuilder: (context, index) {
-                                            return Stack(
-                                              children: [
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        horizontal: 20,
-                                                      ),
-                                                  child: CircleAvatar(
-                                                    radius: 25,
-                                                    backgroundColor: Color(
-                                                      0xffeaa89a,
-                                                    ),
-                                                    backgroundImage: AssetImage(
-                                                      maincard[index].image1,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Positioned(
-                                                  left: 45,
-                                                  child: CircleAvatar(
-                                                    radius: 25,
-                                                    backgroundColor: Color(
-                                                      0xfffdcd94,
-                                                    ),
-                                                    backgroundImage: AssetImage(
-                                                      maincard[index].image2,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Positioned(
-                                                  left: 65,
-                                                  child: CircleAvatar(
-                                                    radius: 25,
-                                                    backgroundColor: Color(
-                                                      0xffb59de6,
-                                                    ),
-                                                    backgroundImage: AssetImage(
-                                                      maincard[index].image3,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            );
-                                          },
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              card.text,
+                                              style: const TextStyle(
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            Text(
+                                              card.mintext,
+                                              style: const TextStyle(
+                                                fontSize: 10,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ],
+
+                                        const Spacer(),
+
+                                        SizedBox(
+                                          width: 120,
+                                          height: 50,
+                                          child: Stack(
+                                            children: [
+                                              CircleAvatar(
+                                                radius: 25,
+                                                backgroundColor: const Color(
+                                                  0xffeaa89a,
+                                                ),
+                                                backgroundImage: AssetImage(
+                                                  card.image1,
+                                                ),
+                                              ),
+                                              Positioned(
+                                                left: 30,
+                                                child: CircleAvatar(
+                                                  radius: 25,
+                                                  backgroundColor: const Color(
+                                                    0xfffdcd94,
+                                                  ),
+                                                  backgroundImage: AssetImage(
+                                                    card.image2,
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                left: 55,
+                                                child: CircleAvatar(
+                                                  radius: 25,
+                                                  backgroundColor: const Color(
+                                                    0xffb59de6,
+                                                  ),
+                                                  backgroundImage: AssetImage(
+                                                    card.image3,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                );
+                              },
                             ),
                           ),
                         ],
@@ -539,17 +530,31 @@ class Maintext {
 
 List<Maintext> maincard = [
   Maintext(
-    text: "Team ",
+    text: "Team Dinner",
     mintext: "Total Payment \$3900",
     image1: "assets/image/boy.png",
     image2: "assets/image/grandmother.png",
     image3: "assets/image/male.png",
   ),
-  // Maintext(
-  //   text: "Team Dinner",
-  //   mintext: "Total Payment \$3900",
-  //   image1: "assets/image/boy.png",
-  //   image2: "assets/From_KlickPin_CF_Pin_on_1_insurance-removebg-preview.png",
-  //   image3: "assets/From_KlickPin_CF_Pin_on_1_insurance-removebg-preview.png",
-  // ),
+  Maintext(
+    text: "single Dinner",
+    mintext: "Total Payment \$3000",
+    image1: "assets/image/boy.png",
+    image2: "assets/image/grandmother.png",
+    image3: "assets/image/male.png",
+  ),
+  Maintext(
+    text: "Couple Lunch",
+    mintext: "Total Payment \$4000",
+    image1: "assets/image/boy.png",
+    image2: "assets/image/grandmother.png",
+    image3: "assets/image/male.png",
+  ),
+  Maintext(
+    text: "Single Lunch ",
+    mintext: "Total Payment \$5000",
+    image1: "assets/image/boy.png",
+    image2: "assets/image/grandmother.png",
+    image3: "assets/image/male.png",
+  ),
 ];
